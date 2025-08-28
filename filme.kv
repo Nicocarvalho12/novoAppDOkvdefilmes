@@ -1,0 +1,89 @@
+#:kivy 2.3.0
+
+<TelaBoasVindas>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: "Bem-vindo ao App de Filmes"
+            font_size: 32
+            bold: True
+            color: 0, 0.5, 1, 1
+            halign: "center"
+            size_hint_y: 0.3
+
+        TextInput:
+            id: input_nome
+            hint_text: "Digite seu nome"
+            multiline: False
+            font_size: 20
+            size_hint_y: 0.2
+
+        Button:
+            text: "Continuar"
+            size_hint_y: 0.2
+            background_color: 0, 0.7, 0.3, 1
+            font_size: 20
+            on_release: root.ir_para_filmes()
+
+        Label:
+            id: label_erro
+            text: ""
+            color: 1, 0, 0, 1
+            font_size: 18
+
+<TelaFilmes>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 15
+
+        Label:
+            text: "Sugestão de Filmes"
+            font_size: 30
+            bold: True
+            color: 1, 0.4, 0, 1
+            size_hint_y: 0.15
+            halign: "center"
+
+        Label:
+            id: label_boasvindas
+            text: ""
+            font_size: 22
+            size_hint_y: 0.15
+
+        Spinner:
+            id: spinner_genero
+            text: "Escolha um gênero"
+            values: ["Ação", "Comédia", "Animação", "Terror", "Romance", "Ficção Científica", "Drama"]
+            size_hint_y: 0.12
+            font_size: 20
+
+        Button:
+            text: "Sugerir Filme"
+            size_hint_y: 0.12
+            background_color: 0.2, 0.6, 1, 1
+            font_size: 20
+            on_release: root.sugerir_filme()
+
+        Label:  
+            id: label_resultado
+            text: ""
+            font_size: 20
+            color: 1, 1, 1, 1  
+            halign: "center"
+
+        Button:
+            text: "Limpar"
+            size_hint_y: 0.1
+            background_color: 1, 0.3, 0.3, 1
+            font_size: 18
+            on_release: root.limpar()
+
+        Label:
+            id: resultado
+            text: ""
+            font_size: 20
+            halign: "center"
